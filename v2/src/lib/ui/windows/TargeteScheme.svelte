@@ -2,20 +2,17 @@
   import ColorCell from "../common/ColorCell.svelte"
   import Divider from "../common/Divider.svelte"
   import type { Color } from "../common/utils/Color.svelte"
-  import type { Palette } from "../common/utils/Palette.svelte"
+  import type { ColorSelection } from "../common/utils/Selection.svelte"
   import Window from "../common/Window.svelte"
 
   interface TargetSchemeProps {
-    palette: Palette
-    selected: { index: number; secondary: boolean }
+    colorSelection: ColorSelection
     onColorChange: (color: Color) => void
   }
 
-  let {
-    palette,
-    selected = $bindable(),
-    onColorChange,
-  }: TargetSchemeProps = $props()
+  let { colorSelection, onColorChange }: TargetSchemeProps = $props()
+  const selected = $derived(colorSelection.selectedIndex.color)
+  const palette = $derived(colorSelection.palette)
 
   const onCellClick = (index: number, secondary: boolean) => {
     if (selected.index !== index || selected.secondary !== secondary) {

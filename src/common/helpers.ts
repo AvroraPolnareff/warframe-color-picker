@@ -2,6 +2,7 @@ import {MatchedColor} from "../components/Suggestions";
 import {Palette} from "./Palette";
 import Color from "color";
 import { PetColor } from "./pet-colors";
+import { differenceCiede2000, differenceHueChroma, differenceHyab } from "culori";
 
 const getDistances = (colorToCompare: string, palettes: Palette[]) => {
   return palettes.map(palette => {
@@ -39,9 +40,11 @@ export const findClosestPaletteColors = (colorToCompare: string, palettes: Palet
     .slice(0, limit)
 }
 
+const diff = differenceHyab()
+
 export const findClosestPetColors = (colorToCompare: string, petColors: PetColor[], limit: number): MatchedColor[] => {
   const distances: MatchedColor[] = petColors.map((petColor) => {
-      const distance = colorDistanceRGB(Color(colorToCompare).hex(), petColor.colorCode)
+      const distance = diff(Color(colorToCompare).hex(), petColor.colorCode)
       return {
         kind: "pet",
         petColor,

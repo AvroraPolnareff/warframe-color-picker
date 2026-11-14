@@ -1,17 +1,17 @@
 <script lang="ts">
   import type { PaletteColorMode } from "#lib/types/palettes.ts"
-  import ColorCell from "../common/ColorCell.svelte"
   import ScrollableList from "../common/ScrollableList.svelte"
   import {
     Collection,
     CollectionList,
   } from "../common/utils/CollectionList.svelte"
+  import { Color } from "../common/utils/Color.svelte"
   import { Palette } from "../common/utils/Palette.svelte"
   import { ColorSelection } from "../common/utils/Selection.svelte"
   import Window from "../common/Window.svelte"
 
   interface CollectionsProps {
-    collectionList: CollectionList,
+    collectionList: CollectionList
     colorSelection: ColorSelection
   }
   let { collectionList, colorSelection }: CollectionsProps = $props()
@@ -26,12 +26,18 @@
   paletteIndex: number,
   collectionIndex: number,
 )}
-  {let selected = paletteIndex === colorSelection.paletteIndex && collectionIndex === colorSelection.collectionIndex}
+  {const selected = $derived(
+    paletteIndex === colorSelection.selectedIndex.palette &&
+      collectionIndex === colorSelection.selectedIndex.collection,
+  )}
   <div
     role="option"
     onclick={() => {
-      colorSelection.paletteIndex = paletteIndex
-      colorSelection.collectionIndex = collectionIndex
+      colorSelection.selectedIndex = {
+        palette: paletteIndex,
+        collection: collectionIndex,
+        color: colorSelection.selectedIndex.color,
+      }
     }}
     tabindex="0"
     class="palette"
@@ -43,24 +49,35 @@
       <span>{paletteKindToShort[palette.paletteKind]}</span>
     </div>
     {#each palette.paletteColors as paletteColor, index (index)}
-      <ColorCell color={paletteColor.color} />
+      {#snippet colorCell(color: Color)}
+        <div class="color" style:--color={color.format("hsl")}></div>
+      {/snippet}
+      {@render colorCell(paletteColor.color)}
       {#if paletteColor.secondaryColor}
-        <ColorCell color={paletteColor.secondaryColor} />
+        {@render colorCell(paletteColor.secondaryColor)}
       {/if}
     {/each}
   </div>
 {/snippet}
 {#snippet collectionItem(collection: Collection, collectionIndex: number)}
-  <li>
-    <h2 class="collection-name">{collection.name}</h2>
-    {#each collection.palettes as palette, paletteIndex (palette.id)}
-      {@render paletteItem(palette, paletteIndex, collectionIndex)}
-    {/each}
+  <li class="collection">
+    <div class="header">
+      <h2 class="name">{collection.name}</h2>
+      <button class="btn lil round" onclick={() => collection.insertPalette({})}
+        >+ add</button
+      >
+    </div>
+    <ul class="palettes">
+      {#each collection.palettes as palette, paletteIndex (palette.id)}
+        {@render paletteItem(palette, paletteIndex, collectionIndex)}
+      {/each}
+    </ul>
   </li>
 {/snippet}
 <Window class="collections">
-  <button onclick={() => collectionList.insertCollection({})}
-    >add collection</button
+  <button
+    class="btn lil round"
+    onclick={() => collectionList.insertCollection({})}>+ add collection</button
   >
   <ScrollableList>
     {#snippet contents(attachment)}

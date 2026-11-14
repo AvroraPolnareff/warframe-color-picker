@@ -66,6 +66,11 @@ h6 {
   text-wrap: balance;
 }
 
+ul {
+  padding-left: 0;
+  list-style: none;
+}
+
 /*
   10. Create a root stacking context
 */

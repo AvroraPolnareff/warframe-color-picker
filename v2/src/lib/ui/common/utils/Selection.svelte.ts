@@ -1,62 +1,69 @@
 import type { CollectionList } from "./CollectionList.svelte"
 
 export class ColorSelection {
-  private selectedColorIndex = $state({ index: 0, secondary: false })
-  private selectedPaletteIndex = $state(0)
-  private paletteCollectionIndex = $state(0)
+  private selectedIdx = $state({
+    collection: 0,
+    palette: 0,
+    color: { index: 0, secondary: false },
+  })
 
   constructor(private collectionList: CollectionList) {}
 
   get color() {
-    return this.selectedColorIndex.secondary
+    return this.selectedIdx.color.secondary
       ? this.paletteColor.secondaryColor!
       : this.paletteColor.color
   }
   get paletteColor() {
-    return this.palette.paletteColors[this.selectedColorIndex.index]
+    return this.palette.paletteColors[this.selectedIdx.color.index]
   }
 
   get palette() {
-    return this.collection.palettes[this.selectedPaletteIndex]
+    return this.collection.palettes[this.selectedIdx.palette]
   }
 
   get collection() {
-    return this.collectionList.collections[this.paletteCollectionIndex]
+    return this.collectionList.collections[this.selectedIdx.collection]
   }
 
-  get colorIndex() {
-    return this.selectedColorIndex
-  }
-  set colorIndex(v: { index: number; secondary: boolean }) {
-    if (
-      v.index >= 0 &&
-      v.index < this.palette.paletteColors.length
-    ) {
-      this.selectedColorIndex = structuredClone(v)
+  get selectedIndex() {
+    return {
+      collection: Math.min(
+        this.selectedIdx.collection,
+        this.collectionList.collections.length - 1,
+      ),
+      palette: Math.min(
+        this.selectedIdx.palette,
+        this.collection.palettes.length - 1,
+      ),
+      color: {
+        index: Math.min(
+          this.selectedIdx.color.index,
+          this.palette.paletteColors.length - 1,
+        ),
+        secondary: this.paletteColor.secondaryColor
+          ? this.selectedIdx.color.secondary
+          : false,
+      },
     }
   }
 
-  get paletteIndex() {
-    return this.selectedPaletteIndex
-  }
-  set paletteIndex(v: number) {
+  set selectedIndex(v: ColorSelection["selectedIdx"]) {
     if (
-      v >= 0 &&
-      v < this.collection.palettes.length
+      v.collection >= 0 &&
+      v.collection < this.collectionList.collections.length
     ) {
-      this.selectedPaletteIndex = v
+      this.selectedIdx.collection = v.collection
     }
-  }
+    if (v.palette >= 0 && v.palette < this.collection.palettes.length) {
+      this.selectedIdx.palette = v.palette
+    }
 
-  get collectionIndex() {
-    return this.paletteCollectionIndex
-  }
-  set collectionIndex(v: number) {
     if (
-      v >= 0 &&
-      v < this.collectionList.collections.length
+      v.color.index >= 0 &&
+      v.color.index < this.palette.paletteColors.length
     ) {
-      this.paletteCollectionIndex = v
+      this.selectedIdx.color = structuredClone(v.color)
     }
   }
 }

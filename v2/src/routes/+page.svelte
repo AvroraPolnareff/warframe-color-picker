@@ -36,8 +36,7 @@
 
 <Draggable left={300} top={200}>
   <TargeteScheme
-    palette={colorSelection.palette}
-    bind:selected={colorSelection.colorIndex}
+    {colorSelection}
     onColorChange={(color) => {
       suggestions.findSimilar(color.hsvColor, colorSelection.paletteColor.mode)
       selectedSuggestion = suggestions.suggestions[0]
@@ -50,7 +49,7 @@
     color={colorSelection.color}
     onColorChange={(color) => {
       const paletteColor = colorSelection.paletteColor
-      if (colorSelection.colorIndex.secondary) {
+      if (colorSelection.selectedIndex.color.secondary) {
         paletteColor.secondaryColor = color
       } else {
         paletteColor.color = color

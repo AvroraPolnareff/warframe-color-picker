@@ -13,6 +13,11 @@ export class Collection {
       )
     }
   }
+
+  insertPalette = (opts: { index?: number; name?: string }) => {
+    const { index = this.palettes.length - 1, name = "collection" } = opts
+    this.palettes.splice(index, 0, new Palette({ name, palette: "warframe" }))
+  }
 }
 
 export class CollectionList {
@@ -29,7 +34,11 @@ export class CollectionList {
 
   insertCollection = (opts: { index?: number; name?: string }) => {
     const { index = this.collections.length - 1, name = "collection" } = opts
-    this.collections.splice(index, 0, new Collection({ name, initPalette: true }))
+    this.collections.splice(
+      index,
+      0,
+      new Collection({ name, initPalette: true }),
+    )
   }
 
   deleteCollection = (index: number) => {

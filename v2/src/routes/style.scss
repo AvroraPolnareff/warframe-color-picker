@@ -38,6 +38,7 @@ Theme variables
     #aea2db 75%,
     #81c1d9 100%
   );
+  --outline: #a5e8e8;
 }
 
 [data-theme="dark"] {
@@ -92,6 +93,14 @@ Global
 }
 @function lighten($color) {
   @return color-mix(in srgb, $color, white 20%);
+}
+
+@mixin nice-focus() {
+  transition: box-shadow 0.2s linear;
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 2px 1px var(--outline);
+  }
 }
 
 @keyframes move-gradient {
@@ -160,6 +169,40 @@ Shared Components
   left: 2%;
   text-align: left;
   font-size: 1.125rem;
+}
+
+// Buttons
+
+.btn {
+  cursor: pointer;
+  display: inline-block;
+  user-select: none;
+  border: 0;
+  font-weight: bold;
+  background-color: var(--background-color, var(--buttons));
+  color: var(--text-on-buttons);
+  line-height: 1;
+  padding: 5px 32px;
+  border-radius: 5px;
+  &.lil {
+    font-size: 0.8rem;
+    border-radius: 3px;
+    letter-spacing: 0.035em;
+    padding: 2px 8px;
+    padding-top: 3px;
+  }
+  &.big {
+    border-radius: 3px;
+    font-size: 1.2rem;
+    padding: 7px 38px;
+  }
+  &:hover {
+    background-color: darken(var(--background-color, var(--buttons)));
+  }
+  &.round {
+    border-radius: 3em;
+  }
+  @include nice-focus();
 }
 
 // ColorCell
@@ -555,9 +598,7 @@ Shared Components
     --viewport-width: 13rem;
     --viewport-height: 25rem;
     .contents {
-      padding-left: 0;
       li {
-        list-style: none;
         display: flex;
         align-items: center;
         width: 100%;
@@ -580,24 +621,49 @@ Shared Components
     --viewport-height: 17rem;
   }
   .contents {
-    padding-left: 0;
-    li {
+    .collection {
       display: flex;
+      gap: 4px;
       flex-direction: column;
-      list-style: none;
-      .collection-name {
-          font-size: 1.1rem;
+      margin-bottom: 8px;
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .name {
+          line-height: 1;
+          font-size: 1.2rem;
+        }
+      }
+      .palettes {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
       }
       .palette {
-        padding: 2px 2px;
+        padding: 4px 4px;
         border-radius: 12px;
+        width: 100%;
         display: flex;
-        align-items: center;
+        justify-content: space-between;
         background-color: lighten(var(--misc));
         cursor: pointer;
+        gap: 2px;
+        transition: background-color 0.15s linear;
+        &:hover {
+            background-color: var(--misc);
+        }
+        &[aria-selected="true"] {
+          background-color: darken(var(--misc));
+        }
         .kind {
-            line-height: 1;
-
+          line-height: 1;
+        }
+        .color {
+          background-color: var(--color);
+          min-height: 100%;
+          width: 100%;
         }
       }
     }
