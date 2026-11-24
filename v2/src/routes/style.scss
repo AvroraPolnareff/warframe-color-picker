@@ -46,7 +46,8 @@ Theme variables
   --text-on-background: #c8c8c8;
   --text-on-buttons: #ffffff;
   --buttons: #424242;
-  --misc: #424242 --danger: #b25858;
+  --misc: #424242;
+  --danger: #b25858;
   --success: #329632;
   --link: #5c60b9;
   --warning: #c2ab5c;
@@ -560,11 +561,11 @@ Shared Components
 // TargetScheme
 
 .target-scheme {
+  --window-width: 280px;
   .color-entry {
     display: flex;
     align-items: center;
     span {
-      display: relative;
       display: inline-block;
       margin-left: 4px;
       &::before {
@@ -640,6 +641,29 @@ Shared Components
         flex-direction: column;
         width: 100%;
         gap: 4px;
+        .add {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          margin-top: 4px;
+          button {
+            width: 100%;
+            background: none;
+            border: 3px dashed var(--misc);
+            padding: 4px 4px;
+            border-radius: 22px;
+            font-size: 0.9rem;
+            line-height: 1;
+            color: var(--buttons);
+            font-weight: 500;
+            transition: 0.15s linear all;
+            &:hover,
+            &:focus {
+              color: darken(var(--misc));
+              border-color: darken(var(--misc));
+            }
+          }
+        }
       }
       .palette {
         padding: 4px 4px;
@@ -652,7 +676,7 @@ Shared Components
         gap: 2px;
         transition: background-color 0.15s linear;
         &:hover {
-            background-color: var(--misc);
+          background-color: var(--misc);
         }
         &[aria-selected="true"] {
           background-color: darken(var(--misc));
@@ -664,6 +688,59 @@ Shared Components
           background-color: var(--color);
           min-height: 100%;
           width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.selected-color-pet {
+  --window-width: 230px;
+  --window-height: 660px;
+  .content {
+    display: flex;
+    flex-direction: column;
+    .color {
+      width: 100%;
+      aspect-ratio: 1/1;
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto;
+      border: 4px solid transparent;
+      border-radius: 12px;
+      background-image: var(--color-cell-gradient);
+      background-size: 900% 900%;
+      background-origin: border-box;
+      background-clip: border-box;
+      animation: move-gradient 4s alternate infinite;
+      &::after {
+        content: "";
+        background-color: var(--color);
+        width: 100%;
+        height: 100%;
+        border-bottom-left-radius: 11px;
+        border-bottom-right-radius: 11px;
+      }
+      img {
+        width: 100%;
+        height: calc(100% - 1em);
+        object-fit: cover;
+        user-select: none;
+        pointer-events: none;
+        border-radius: 11px 11px 0 0;
+      }
+    }
+    ul {
+      li {
+        font-size: 0.9rem;
+        .title {
+          display: block;
+          margin: 11px 0 4px 0;
+        }
+        .description {
+          display: block;
+          font-weight: bold;
+          margin-bottom: 4px;
         }
       }
     }

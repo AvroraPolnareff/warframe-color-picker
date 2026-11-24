@@ -11,6 +11,7 @@
     ref?: HTMLElement
     left?: number
     top?: number
+    mode?: "container" | "zone"
     children?: Snippet
   }
 
@@ -18,6 +19,7 @@
     left = $bindable(0),
     top = $bindable(0),
     ref = $bindable(),
+    mode = "zone",
     children,
   }: DraggableProps = $props()
   let moving = $state(false)
@@ -76,18 +78,25 @@
     top: {topSpring.current}px;
     {transform}
     "
-  class="draggable"
+  class={["draggable", { mode }]}
   role="none"
 >
+  <div class="zone"></div>
   {@render children?.()}
 </div>
 
 <svelte:window on:mouseup={onMouseUp} on:mousemove={onMouseMove} />
 
 <style>
-  .draggable {
-    user-select: none;
-    cursor: move;
+  :global(.draggable) {
     position: absolute;
+    &.container {
+      user-select: none;
+      cursor: move;
+    }
+    .zone {
+      user-select: none;
+      cursor: move;
+    }
   }
 </style>

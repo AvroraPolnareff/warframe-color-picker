@@ -42593,7 +42593,7 @@
       "bundleName": "Tibor Prime"
     },
     {
-      "name": "Arid Brown",
+      "name": "Arid Brown Kavat",
       "colorCode": "#5A3E2D",
       "price": "55 Platinum",
       "event": "In-Game Market",
@@ -43579,15 +43579,6 @@
       "price": "40 Platinum",
       "event": "Seasonal: Christmas / Tennobaum",
       "type": "Kavat",
-      "imageName": "SolsticeFurB.png",
-      "bundleName": "Solstice"
-    },
-    {
-      "name": "Wukong Blue",
-      "colorCode": "#216F9B",
-      "price": "40 Platinum",
-      "event": "Seasonal: Christmas / Tennobaum",
-      "type": "Kubrow",
       "imageName": "SolsticeFurB.png",
       "bundleName": "Solstice"
     },

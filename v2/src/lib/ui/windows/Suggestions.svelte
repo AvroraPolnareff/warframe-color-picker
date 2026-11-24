@@ -22,12 +22,17 @@
     {#snippet contents(attachContents)}
       <ul role="listbox" {@attach attachContents}>
         {#each suggestions as suggestion (locationKey(suggestion.location))}
+          {const selected = $derived(
+            selectedSuggestion &&
+              isLocationEqual(selectedSuggestion.location, suggestion.location),
+          )}
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
           <li
             role="option"
-            aria-selected={selectedSuggestion &&
-              isLocationEqual(selectedSuggestion.location, suggestion.location)}
+            aria-selected={selected}
+            onclick={() => (selectedSuggestion = suggestion)}
           >
-            <ColorCell color={suggestion.color} />
+            <ColorCell color={suggestion.color} {selected} />
             <span class="name">{suggestion.location.name}</span>
             <span class="score">{(suggestion.score * 10).toFixed(2)}</span>
           </li>

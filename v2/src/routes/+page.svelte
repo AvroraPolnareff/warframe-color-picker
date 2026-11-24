@@ -2,7 +2,7 @@
   import Draggable from "#lib/ui/common/Draggable.svelte"
   import { m } from "#lib/paraglide/messages.js"
   import ColorPicker from "../lib/ui/windows/ColorPicker.svelte"
-  import TargeteScheme from "#lib/ui/windows/TargeteScheme.svelte"
+  import TargetScheme from "#lib/ui/windows/TargetScheme.svelte"
   import SelectedColorWarframe from "#lib/ui/windows/SelectedColorWarframe.svelte"
   import Suggestions from "#lib/ui/windows/Suggestions.svelte"
   import {
@@ -12,10 +12,29 @@
   import { debounce } from "lodash-es"
   import Collections from "#lib/ui/windows/Collections.svelte"
   import { ColorSelection } from "#lib/ui/common/utils/Selection.svelte.ts"
-  import { CollectionList } from "#lib/ui/common/utils/CollectionList.svelte.ts"
+  import {
+    CollectionList,
+    type CollectionListJSON,
+  } from "#lib/ui/common/utils/CollectionList.svelte.ts"
+  import { persistLocalStorage } from "#lib/ui/common/utils/persistLocalStorage.svelte.ts"
+  import { onMount } from "svelte"
+  import SelectedColorPet from "#lib/ui/windows/SelectedColorPet.svelte"
 
   const collectionList = new CollectionList({ initCollection: true })
   const colorSelection = new ColorSelection(collectionList)
+
+  persistLocalStorage("collections", {
+    snapshot: () => collectionList.toJSON(),
+    restore: (data: CollectionListJSON) =>
+      CollectionList.fromJSON(data, collectionList),
+  })
+
+  onMount(() => {
+    suggestions.findSimilar(
+      colorSelection.color.hsvColor,
+      colorSelection.paletteColor.mode,
+    )
+  })
 
   const debounced = debounce((fn: () => void) => fn(), 150, {
     trailing: true,
@@ -33,9 +52,8 @@
 <svelte:head>
   <title>{m.menu_color_picker()}</title>
 </svelte:head>
-
 <Draggable left={300} top={200}>
-  <TargeteScheme
+  <TargetScheme
     {colorSelection}
     onColorChange={(color) => {
       suggestions.findSimilar(color.hsvColor, colorSelection.paletteColor.mode)
@@ -67,10 +85,15 @@
   <Collections {collectionList} {colorSelection} />
 </Draggable>
 <Draggable left={700} top={100}>
-  <SelectedColorWarframe
-    paletteName={selectedSuggestion?.location.name ?? "Classic"}
-    selectedColor={position}
-  />
+  {#if !selectedSuggestion || selectedSuggestion.location.kind === "warframe"}
+    <SelectedColorWarframe
+      paletteName={selectedSuggestion?.location.name ?? "Classic"}
+      selectedColor={position}
+    />
+  {/if}
+  {#if selectedSuggestion?.location.kind === "pet"}
+    <SelectedColorPet selectedColor={selectedSuggestion.location} />
+  {/if}
 </Draggable>
 <p class="credentials">
   Have questions? Head to our <a href="https://discord.gg/ZyHZES6BCY">Discord</a

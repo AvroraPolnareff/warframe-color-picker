@@ -10,6 +10,7 @@ import {
 } from "culori"
 
 export type ColorComponent = "r" | "g" | "b" | "h" | "s" | "v"
+export type ColorJSON = ColorPickerColor
 
 export class Color {
   private cpColor: ColorPickerColor = $state({
@@ -29,6 +30,15 @@ export class Color {
 
   constructor(color: ColorPickerColor) {
     this.cpColor = color
+  }
+
+  toJSON(): ColorJSON {
+    return $state.snapshot(this.cpColor)
+  }
+
+  static fromJSON(json: ColorJSON, color = new Color(json)): Color {
+    color.value = $state.snapshot(json)
+    return color
   }
 
   get value(): ColorPickerColor {

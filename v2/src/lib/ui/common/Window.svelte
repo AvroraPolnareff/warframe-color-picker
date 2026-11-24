@@ -8,12 +8,7 @@
     height?: string
     children?: Snippet
   }
-  let {
-    class: className,
-    width = "init",
-    height = "init",
-    children,
-  }: WindowProps = $props()
+  let { class: className, width, height, children }: WindowProps = $props()
 </script>
 
 <section
@@ -21,5 +16,7 @@
   style:--window-width={width}
   style:--window-height={height}
 >
+  <div class="header"></div>
+  <div class="toolbar"></div>
   <div class="content">{@render children?.()}</div>
 </section>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import DemoLinks from "./demo/DemoLinks.svelte"
+  // import DemoLinks from "./demo/DemoLinks.svelte"
   import type { Path } from "$app/types"
   import { resolve } from "$app/paths"
   import { page } from "$app/state"
@@ -27,4 +27,4 @@
   {/each}
 </div>
 
-<DemoLinks />
+<!-- <DemoLinks /> -->

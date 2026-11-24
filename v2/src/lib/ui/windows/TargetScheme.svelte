@@ -16,8 +16,10 @@
 
   const onCellClick = (index: number, secondary: boolean) => {
     if (selected.index !== index || selected.secondary !== secondary) {
-      selected.index = index
-      selected.secondary = secondary
+      colorSelection.selectedIndex = {
+        ...colorSelection.selectedIndex,
+        color: { index, secondary },
+      }
       const paletteColor = palette.paletteColors[index]
       onColorChange(
         secondary ? paletteColor.secondaryColor! : paletteColor.color,

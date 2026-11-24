@@ -94,7 +94,7 @@
 >
   {#each paletteColorsByRows as colorRow, i (i)}
     <div role="row" class="palette-row">
-      {#each colorRow as color (color.hex)}
+      {#each colorRow as color (`${color.position.x}:${color.position.y}`)}
         {let selected =
           color.position.x === selectedColor?.x &&
           color.position.y === selectedColor?.y}
