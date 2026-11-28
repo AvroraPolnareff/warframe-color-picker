@@ -8,7 +8,7 @@ export class Settings {
     selectedColor: {},
     suggestions: {
       disabledPalettes: [] as string[],
-      searchMode: "euqlidianRGB" as DiffAlgo,
+      searchMode: "euclideanRGB" as DiffAlgo,
       maxResultsPerPalette: undefined as number | undefined,
     },
   })

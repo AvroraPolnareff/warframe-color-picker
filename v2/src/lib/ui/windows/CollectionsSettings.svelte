@@ -17,7 +17,7 @@
             .value as DiffAlgo
         }}
   >
-    <option value="euqlideanRGB">Euclidean RGB</option>
+    <option value="euclideanRGB">Euclidean RGB</option>
     <option value="ciede2000">Ciede 2000</option>
   </select>
 </label>

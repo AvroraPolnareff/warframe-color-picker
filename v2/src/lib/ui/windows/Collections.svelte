@@ -138,12 +138,12 @@
 {/snippet}
 {let openedSettings = $state(false)}
 <Window class="collections">
-  {#snippet toolbar()}
-    <button
-      class="toolbar-btn settings"
-      onclick={() => (openedSettings = !openedSettings)}>s</button
-    >
-  {/snippet}
+  <!--{#snippet toolbar()}-->
+  <!--  <button-->
+  <!--    class="toolbar-btn settings"-->
+  <!--    onclick={() => (openedSettings = !openedSettings)}>s</button-->
+  <!--  >-->
+  <!--{/snippet}-->
   {#if !openedSettings}
     <button
       class="btn lil round add"
@@ -160,7 +160,7 @@
       {/snippet}
     </ScrollableList>
   {/if}
-  {#if openedSettings}
-    <CollectionsSettings {settings} />
-  {/if}
+  <!--{#if openedSettings}-->
+  <!--  <CollectionsSettings {settings} />-->
+  <!--{/if}-->
 </Window>

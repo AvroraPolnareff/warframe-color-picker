@@ -4,7 +4,7 @@
   import { resolve } from "$app/paths"
   import { page } from "$app/state"
   import { locales, localizeHref } from "#lib/paraglide/runtime.js"
-  import "./layout.css"
+  import "#lib/assets/layout.css"
   import "#lib/assets/fonts/stylesheet.css"
   import favicon from "#lib/assets/favicon.svg"
   import type { LayoutProps } from "./$types"

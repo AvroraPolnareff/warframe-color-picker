@@ -90,7 +90,7 @@ function nearest(colors: readonly Candidate[]) {
   }
 }
 
-export type DiffAlgo = "euqlideanRGB" | "ciede2000"
+export type DiffAlgo = "euclideanRGB" | "ciede2000"
 
 export class SuggestionList {
   suggestions: SuggestionEntry[] = $state([])
@@ -105,7 +105,7 @@ export class SuggestionList {
 
   get colorDifference(): DiffFn {
     switch (this.settings.data.suggestions.searchMode) {
-      case "euqlideanRGB":
+      case "euclideanRGB":
         return differenceEuclidean()
       case "ciede2000":
         return differenceCiede2000()
