@@ -69,8 +69,9 @@ export const paletteDescriptions: PaletteDescriptions = {
 "Red White Blue": "Originally sold for a limited time during US Independence Day 2013 for 75 Platinum. During July 2015, it was also made available to everyone who logged in for the Tenno United Celebration. No longer obtainable."
 },
 "LIMITED TIME": {
-"Orion Color Palette": "Obtainable via logging into the official Jade Shadows: Constellations webpage with a Warframe account and pressing the \"Orion\" button.",
-"Sirius Color Palette": "Obtainable via logging into the official Jade Shadows: Constellations webpage with a Warframe account and pressing the \"Sirius\" button.",
+"Orion Color Palette": "Was obtainable via logging into the official Jade Shadows: Constellations webpage with a Warframe account and pressing the \"Orion\" button.",
+"Sirius Color Palette": "Was obtainable via logging into the official Jade Shadows: Constellations webpage with a Warframe account and pressing the \"Sirius\" button.",
+"Plantux Color Palette": "Was obtainable through winning a round of Portau on the official Tau webpage during the release.",
 "Discord": "Originally obtainable only by purchasing the Warframe Discord Nitro Pack on PC. No longer obtainable.",
 "Matisse": "Originally obtainable via a SteelSeries promotion. Before that, there was also a promotion for United States T-Mobile users. No longer obtainable.",
 "Twitch": "Originally included in the Warframe PC Prominence Bundle on Twitch for $9.99. It was also obtainable with the Twitch Prime Starter Pack starting December 18, 2019. No longer obtainable.",
