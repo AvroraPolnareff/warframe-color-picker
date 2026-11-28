@@ -72,16 +72,19 @@
 
 <div
   bind:this={ref}
-  onmousedown={onMouseDown}
+  onmousedown={mode === "container" ? onMouseDown : undefined}
   style="
     left: {leftSpring.current}px;
     top: {topSpring.current}px;
     {transform}
     "
-  class={["draggable", { mode }]}
+  class={["draggable", mode === "container" ? "container" : undefined]}
   role="none"
 >
-  <div class="zone"></div>
+  <div
+    class="zone"
+    onmousedown={mode === "zone" ? onMouseDown : undefined}
+  ></div>
   {@render children?.()}
 </div>
 

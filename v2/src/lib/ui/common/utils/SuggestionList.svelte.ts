@@ -5,6 +5,8 @@ import type {
   PaletteColorPosition,
 } from "#lib/types/palettes.ts"
 import palettes from "#lib/assets/palettes.json"
+import type { Settings } from "#lib/ui/common/utils/Settings.svelte.ts"
+import { toStore } from "svelte/store"
 
 export type Location =
   | {
@@ -88,16 +90,22 @@ function nearest(colors: readonly Candidate[]) {
   }
 }
 
-export type DiffAlgo = "euqlidianRGB" | "ciede2000"
+export type DiffAlgo = "euqlideanRGB" | "ciede2000"
 
 export class SuggestionList {
   suggestions: SuggestionEntry[] = $state([])
-  algo: DiffAlgo = $state("euqlidianRGB")
   limit = 50
 
+  constructor(private settings: Settings) {
+    // TODO
+    // toStore(() => this.algo).subscribe((value) => {
+    //   this.findSimilar()
+    // })
+  }
+
   get colorDifference(): DiffFn {
-    switch (this.algo) {
-      case "euqlidianRGB":
+    switch (this.settings.data.suggestions.searchMode) {
+      case "euqlideanRGB":
         return differenceEuclidean()
       case "ciede2000":
         return differenceCiede2000()

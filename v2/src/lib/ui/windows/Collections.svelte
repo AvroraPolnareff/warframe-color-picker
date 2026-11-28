@@ -9,14 +9,15 @@
   import { Palette } from "../common/utils/Palette.svelte"
   import { ColorSelection } from "../common/utils/Selection.svelte"
   import Window from "../common/Window.svelte"
+  import type { Settings } from "#lib/ui/common/utils/Settings.svelte.ts"
+  import CollectionsSettings from "#lib/ui/windows/CollectionsSettings.svelte"
 
   interface CollectionsProps {
     collectionList: CollectionList
     colorSelection: ColorSelection
-    // onPaletteSelected: (palette: Palette) => void
+    settings: Settings
   }
-  let { collectionList, colorSelection }: CollectionsProps =
-    $props()
+  let { collectionList, colorSelection, settings }: CollectionsProps = $props()
   const paletteKindToShort: Record<PaletteColorMode, string> = {
     pet: "P",
     warframe: "W",
@@ -69,22 +70,52 @@
         collection.deletePalette({ index: paletteIndex })
       }}
     >
-      X
+      x
     </button>
   </div>
 {/snippet}
 {#snippet collectionItem(collection: Collection, collectionIndex: number)}
   <li class="collection">
-    <div class="header">
-      <h2 class="name">{collection.name}</h2>
-      <button
-        class="btn lil round delete"
-        onclick={() =>
-          collectionList.deleteCollection({ index: collectionIndex })}
+    {let rename = $state(false)}
+    {#if rename}
+      <form
+        class="rename-header"
+        onsubmit={(e) => {
+          e.preventDefault()
+          const name = String(
+            new FormData(e.currentTarget).get("collection-name") ?? "",
+          ).trim()
+          if (!name) return
+          collection.name = name
+          rename = false
+        }}
+        onreset={(e) => {
+          e.preventDefault()
+          rename = false
+        }}
       >
-        X
-      </button>
-    </div>
+        <input
+          name="collection-name"
+          type="text"
+          defaultvalue={collection.name}
+        />
+        <button class="btn lil round" type="submit">y</button>
+        <button class="btn lil round" type="reset">n</button>
+      </form>
+    {/if}
+    {#if !rename}
+      <div class="header">
+        <h2 class="name">{collection.name}</h2>
+        <button class="btn lil round" onclick={() => (rename = true)}>r</button>
+        <button
+          class="btn lil round delete"
+          onclick={() =>
+            collectionList.deleteCollection({ index: collectionIndex })}
+        >
+          x
+        </button>
+      </div>
+    {/if}
     <ul class="palettes">
       {#each collection.palettes as palette, paletteIndex (palette.id)}
         {@render paletteItem(
@@ -105,18 +136,31 @@
     </ul>
   </li>
 {/snippet}
+{let openedSettings = $state(false)}
 <Window class="collections">
-  <button
-    class="btn lil round add"
-    onclick={() => collectionList.insertCollection({})}>+ add collection</button
-  >
-  <ScrollableList>
-    {#snippet contents(attachment)}
-      <ul role="listbox" {@attach attachment}>
-        {#each collectionList.collections as collection, index (collection.id)}
-          {@render collectionItem(collection, index)}
-        {/each}
-      </ul>
-    {/snippet}
-  </ScrollableList>
+  {#snippet toolbar()}
+    <button
+      class="toolbar-btn settings"
+      onclick={() => (openedSettings = !openedSettings)}>s</button
+    >
+  {/snippet}
+  {#if !openedSettings}
+    <button
+      class="btn lil round add"
+      onclick={() => collectionList.insertCollection({})}
+      >+ add collection</button
+    >
+    <ScrollableList>
+      {#snippet contents(attachment)}
+        <ul role="listbox" {@attach attachment}>
+          {#each collectionList.collections as collection, index (collection.id)}
+            {@render collectionItem(collection, index)}
+          {/each}
+        </ul>
+      {/snippet}
+    </ScrollableList>
+  {/if}
+  {#if openedSettings}
+    <CollectionsSettings {settings} />
+  {/if}
 </Window>

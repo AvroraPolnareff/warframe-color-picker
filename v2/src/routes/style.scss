@@ -147,7 +147,6 @@ input {
   font-weight: 500;
   border: none;
   border-radius: 7px;
-  line-height: 1rem;
   transition: background-color 0.15s linear;
 
   &:focus,
@@ -163,6 +162,30 @@ input {
 /* ---
 Shared Components
 --- */
+
+.draggable {
+  position: relative;
+}
+.zone,
+.toolbar {
+  position: absolute;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 22px;
+}
+
+.toolbar {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: unset;
+  bottom: unset;
+}
 
 .credentials {
   position: fixed;
@@ -621,18 +644,36 @@ Shared Components
     --viewport-width: 13rem;
     --viewport-height: 17rem;
   }
+  > .content > .add {
+    margin-bottom: 4px;
+  }
   .contents {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     .collection {
       display: flex;
       gap: 4px;
       flex-direction: column;
       margin-bottom: 8px;
-      .header {
+      .rename-header {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        gap: 4px;
+        input {
+          font-size: 1.2rem;
+          min-width: 0;
+          margin-right: 4px;
+        }
+      }
+      .header {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr);
+        align-items: center;
+        justify-items: end;
+        gap: 8px;
         .name {
-          line-height: 1;
+          padding: 2px 4px;
           font-size: 1.2rem;
         }
       }

@@ -19,7 +19,9 @@
   import { persistLocalStorage } from "#lib/ui/common/utils/persistLocalStorage.svelte.ts"
   import { onMount } from "svelte"
   import SelectedColorPet from "#lib/ui/windows/SelectedColorPet.svelte"
+  import { Settings } from "#lib/ui/common/utils/Settings.svelte.ts"
 
+  const settings = new Settings()
   const collectionList = new CollectionList({ initCollection: true })
   const colorSelection = new ColorSelection(collectionList)
 
@@ -27,6 +29,10 @@
     snapshot: () => collectionList.toJSON(),
     restore: (data: CollectionListJSON) =>
       CollectionList.fromJSON(data, collectionList),
+  })
+  persistLocalStorage("settings", {
+    snapshot: () => settings.data,
+    restore: (data: Settings["data"]) => (settings.data = data),
   })
 
   onMount(() => {
@@ -40,7 +46,7 @@
     trailing: true,
     leading: false,
   })
-  let suggestions = new SuggestionList()
+  let suggestions = new SuggestionList(settings)
   let selectedSuggestion: SuggestionEntry | undefined = $state()
   let position = $derived(
     selectedSuggestion?.location.kind === "warframe"
@@ -82,7 +88,7 @@
   <Suggestions suggestions={suggestions.suggestions} bind:selectedSuggestion />
 </Draggable>
 <Draggable>
-  <Collections {collectionList} {colorSelection} />
+  <Collections {settings} {collectionList} {colorSelection} />
 </Draggable>
 <Draggable left={700} top={100}>
   {#if !selectedSuggestion || selectedSuggestion.location.kind === "warframe"}

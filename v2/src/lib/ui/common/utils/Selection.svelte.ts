@@ -63,7 +63,13 @@ export class ColorSelection {
       v.color.index >= 0 &&
       v.color.index < this.palette.paletteColors.length
     ) {
-      this.selectedIdx.color = structuredClone(v.color)
+      this.selectedIdx.color = {
+        index: v.color.index,
+        secondary: Boolean(
+          this.palette.paletteColors[v.color.index].secondaryColor &&
+          v.color.secondary,
+        ),
+      }
     }
   }
 }
