@@ -1,0 +1,361 @@
+@use "./colors.scss";
+@use "utils";
+
+.draggable {
+  position: relative;
+}
+.zone,
+.toolbar {
+  position: absolute;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 22px;
+}
+
+.toolbar {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: unset;
+  bottom: unset;
+}
+
+.credentials {
+  position: fixed;
+  bottom: 2%;
+  left: 2%;
+  text-align: left;
+  font-size: 1.125rem;
+}
+
+// Buttons
+
+.btn {
+  cursor: pointer;
+  display: inline-block;
+  user-select: none;
+  border: 0;
+  font-weight: bold;
+  background-color: var(--background-color, var(--buttons));
+  color: var(--text-on-buttons);
+  line-height: 1;
+  padding: 5px 32px;
+  border-radius: 5px;
+  &.lil {
+    font-size: 0.8rem;
+    border-radius: 3px;
+    letter-spacing: 0.035em;
+    padding: 2px 8px;
+    padding-top: 3px;
+  }
+  &.big {
+    border-radius: 3px;
+    font-size: 1.2rem;
+    padding: 7px 38px;
+  }
+  &:hover {
+    background-color: utils.darken(var(--background-color, var(--buttons)));
+  }
+  &.round {
+    border-radius: 3em;
+  }
+  @include utils.nice-focus();
+}
+
+// ColorCell
+
+.color-cell {
+  background-color: rgba(0, 0, 0, 0);
+  &.selected {
+    background: var(--selected-color-gradient);
+    background-size: 300% 300%;
+    background-position: 0 50%;
+    animation: move-gradient 4s alternate infinite;
+  }
+  padding: 4px;
+  width: 34px;
+  height: 28px;
+  border-radius: 14px;
+  border: none;
+  &::after {
+    content: " ";
+    display: block;
+    height: 100%;
+    width: 100%;
+    background-color: var(--color);
+    border-radius: 10px;
+  }
+}
+
+// Divider
+
+.divider {
+  margin: 4px 0 4px 0;
+  background-color: var(--misc);
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+
+// ScrollableList
+.scroll-list {
+  & > div.v-scrollbar {
+    right: -10px;
+  }
+  &::after {
+    content: " ";
+    position: absolute;
+    height: 100%;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+            0deg,
+            var(--background) 0%,
+            transparent calc(20% - 20% * var(--scroll-progress)),
+            transparent calc(100% - 20% * var(--scroll-progress)),
+            var(--background) 100%
+    );
+  }
+}
+
+// Window
+
+.window {
+  padding: 6px 22px 15px 6px;
+  background-color: var(--misc);
+  border-radius: 18px;
+  width: var(--window-width);
+  height: var(--window-height);
+
+  > .title {
+  }
+
+  > .content {
+    padding: 6px 11px;
+    border-radius: 12px;
+    background-color: var(--background);
+    color: var(--text-on-background);
+    height: 100%;
+  }
+}
+
+// WarframePalette
+
+.warframe-palette {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-template-rows: repeat(18, 1fr);
+  justify-items: center;
+  align-items: center;
+  border: 4px solid var(--misc);
+  border-radius: 14px;
+  overflow: hidden;
+
+  > .palette-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+
+    > .palette-cell {
+      height: var(--palette-cell-size, 20px);
+      width: var(--palette-cell-size, 20px);
+      transition: background-color 0.3s linear;
+      position: relative;
+
+      &[aria-selected]::before,
+      &[aria-selected]::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+      }
+      &[aria-selected="true"],
+      &:focus-visible {
+        &::before {
+          inset: 0;
+          background: var(--selected-color-gradient);
+          background-size: 300% 300%;
+          background-position: 0 50%;
+          animation: move-gradient 4s alternate infinite;
+        }
+        &::after {
+          inset: calc(var(--palette-cell-size, 20px) * 0.1);
+          background-color: inherit;
+        }
+      }
+      &:focus-visible {
+        outline: none;
+        &::before {
+          opacity: 0.75;
+        }
+      }
+      &[aria-selected="true"]:focus-visible {
+        outline: none;
+        &::before {
+          opacity: 1;
+        }
+        &::after {
+          inset: calc(var(--palette-cell-size, 20px) * 0.15);
+        }
+      }
+    }
+  }
+}
+
+/* ---
+
+--- */
+
+// Autocomplete / ColorInput
+
+.autocomplete-input {
+  display: flex;
+  align-items: center;
+  background-color: var(--buttons);
+  color: var(--text-on-buttons);
+  padding: 6px 9px;
+  max-height: 37px;
+  margin: 9px 9px 17px 9px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1.3rem;
+  width: 150px;
+  border: none;
+  transition: background-color 0.15s linear;
+
+  &[aria-invalid="true"] {
+    background-color: var(--danger);
+  }
+  &:hover {
+    // background-color: color-mix(in srgb, var(--buttons), black 20%);
+    background-color: utils.darken(var(--buttons));
+  }
+  &[aria-invalid="true"]:hover {
+    // background-color: color-mix(in srgb, var(--danger), black 20%);
+    background-color: utils.darken(var(--danger));
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.autocomplete-results {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  border-radius: 9px;
+  background-color: var(--buttons);
+  color: var(--text-on-buttons);
+  font: inherit;
+  list-style: none;
+  width: max-content;
+  max-width: calc(100vw - 8px);
+  overflow: auto;
+  box-shadow:
+          0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 9px;
+    margin: 0 4px;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-selected="true"] {
+      background-color: var(--background);
+    }
+  }
+}
+
+.color-input {
+  position: relative;
+}
+
+.color-input-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 2px solid var(--misc);
+  border-radius: 4px;
+}
+
+.color-input-helper {
+  all: unset;
+  font-size: 0.7rem;
+  line-height: 1;
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: -22px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--buttons);
+  color: var(--text-on-buttons);
+  font-weight: bold;
+
+  > span {
+    z-index: 1;
+  }
+  &::after {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--text-on-buttons);
+    background-color: var(--primary);
+  }
+  &.error::after {
+    background-color: var(--danger);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.color-input-help {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 0.773rem;
+
+  h3 {
+    margin: 9px 0;
+    font-weight: bold;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 9px 0;
+  }
+}
+

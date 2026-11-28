@@ -1,0 +1,66 @@
+@use "./colors.scss";
+@use "utils";
+
+:root {
+  font-size: 22px;
+}
+
+/* ---
+Global
+--- */
+
+@keyframes move-gradient {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+body {
+  background: var(--root-background);
+  position: relative;
+  color: var(--text-on-background);
+  margin: 0;
+  font-family:
+          "Gilroy",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Roboto",
+          "Oxygen",
+          "Ubuntu",
+          "Cantarell",
+          "Fira Sans",
+          "Droid Sans",
+          "Helvetica Neue",
+          sans-serif;
+  line-height: 1.15;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--link);
+}
+
+input {
+  display: flex;
+  align-items: baseline;
+  background-color: var(--background-color, var(--buttons));
+  color: var(--text-on-buttons);
+  padding: 2px 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 7px;
+  transition: background-color 0.15s linear;
+
+  &:focus,
+  &:hover {
+    background-color: utils.darken(var(--background-color, var(--buttons)));
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+

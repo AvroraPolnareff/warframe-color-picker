@@ -1,0 +1,27 @@
+@mixin badge() {
+  display: block;
+  background-color: var(--background-color, var(--buttons));
+  color: var(--text-on-buttons);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  margin: 0 4px;
+  min-width: var(--min-width);
+  border-radius: 10px;
+}
+
+@function darken($color) {
+  @return color-mix(in srgb, $color, black 20%);
+}
+@function lighten($color) {
+  @return color-mix(in srgb, $color, white 20%);
+}
+
+@mixin nice-focus() {
+  transition: box-shadow 0.2s linear;
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 2px 1px var(--outline);
+  }
+}
+

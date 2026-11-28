@@ -52,15 +52,17 @@
     <div class="kind">
       <span>{paletteKindToShort[palette.paletteKind]}</span>
     </div>
-    {#each palette.paletteColors as paletteColor, index (index)}
-      {#snippet colorCell(color: Color)}
-        <div class="color" style:--color={color.format("hsl")}></div>
-      {/snippet}
-      {@render colorCell(paletteColor.color)}
-      {#if paletteColor.secondaryColor}
-        {@render colorCell(paletteColor.secondaryColor)}
-      {/if}
-    {/each}
+    <div class="colors">
+      {#each palette.paletteColors as paletteColor, index (index)}
+        {#snippet colorCell(color: Color)}
+          <div class="color" style:--color={color.format("hsl")}></div>
+        {/snippet}
+        {@render colorCell(paletteColor.color)}
+        {#if paletteColor.secondaryColor}
+          {@render colorCell(paletteColor.secondaryColor)}
+        {/if}
+      {/each}
+    </div>
     <button
       class="btn lil round delete"
       onclick={() => {

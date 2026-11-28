@@ -1,0 +1,67 @@
+:root {
+  --primary: #4de2e3;
+  --text-on-background: #888888;
+  --text-on-buttons: #ffffff;
+  --buttons: #a0a0a0;
+  --misc: #bababa;
+  --danger: #e47272;
+  --success: #83e472;
+  --link: #7874e4;
+  --warning: #e8dba5;
+  --target-scheme-header: #d47574;
+  --export-text: #888888;
+  --selected-color-header: linear-gradient(
+          90deg,
+          rgba(233, 165, 165, 1) 0%,
+          rgba(184, 193, 192, 1) 25%,
+          rgba(101, 192, 224, 1) 50%,
+          rgba(174, 162, 219, 1) 75%,
+          rgba(129, 193, 217, 1) 100%
+  );
+  --color-cell-gradient: linear-gradient(
+          rgb(228, 114, 114) 0%,
+          rgb(131, 228, 114) 33%,
+          rgb(120, 116, 228) 67%,
+          rgb(228, 114, 114) 100%
+  );
+  --background: #ffffff;
+  --root-background: #f4f4f4;
+  --selected-color-gradient: linear-gradient(
+          60deg,
+          #e9a5a5 0%,
+          #b8c1c0 25%,
+          #65c0e0 50%,
+          #aea2db 75%,
+          #81c1d9 100%
+  );
+  --outline: #a5e8e8;
+}
+
+[data-theme="dark"] {
+  --primary: #00c0c0;
+  --text-on-background: #c8c8c8;
+  --text-on-buttons: #ffffff;
+  --buttons: #424242;
+  --misc: #424242;
+  --danger: #b25858;
+  --success: #329632;
+  --link: #5c60b9;
+  --warning: #c2ab5c;
+  --target-scheme-header: #b45f5e;
+  --export-text: #ffffff;
+  --selected-color-header: linear-gradient(
+          256.94deg,
+          #66d1c5 22.98%,
+          #cf8c67 69.24%,
+          #d28c64 69.24%
+  );
+  --color-cell-gradient: linear-gradient(
+          rgb(166, 91, 90) 0%,
+          rgb(112, 179, 97) 33%,
+          rgb(96, 95, 181) 67%,
+          rgb(166, 91, 90) 100%
+  );
+  --background: #242424;
+  --root-background: #242424;
+}
+
