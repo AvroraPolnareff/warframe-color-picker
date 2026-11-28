@@ -1,6 +1,6 @@
 import { palettes } from "../common/palettes";
 import { findClosestColors } from "../common/helpers";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
 import { MatchedColor } from "../components/Suggestions";
 import { debounce, uniq } from "lodash";
 import Color from "color";
@@ -21,6 +21,48 @@ const initMatchedColor = {
 }
 
 
+const useAvailablePalettes = () => {
+  const [disabledPalettes, setDisabledPalettes] = useStickyState<string[]>(
+    [],
+    "disabledPalettes",
+    palettes => {
+      return palettes.filter(palette => initAvailablePalettes.includes(palette))
+    }
+  )
+  const availablePalettes = useMemo(() => {
+    return initAvailablePalettes.filter(palette => !disabledPalettes.includes(palette))
+  }, [disabledPalettes])
+  const onPaletteClick = (paletteName: string) => {
+    const isExists = availablePalettes.indexOf(paletteName) !== -1
+    if (isExists) {
+      if (availablePalettes.length === 1) {
+        return
+      }
+      setDisabledPalettes([...disabledPalettes, paletteName])
+    } else {
+      setDisabledPalettes(disabledPalettes.filter((el: string) => el !== paletteName))
+    }
+  }
+  const disablePalettes = (palettes: string[]) => {
+    const disabled = uniq([...disabledPalettes, ...palettes])
+    if (disabled.length >= initAvailablePalettes.length) return
+    setDisabledPalettes(uniq([...disabledPalettes, ...palettes]))
+
+  }
+  const enablePalettes = (palettes: string[]) => {
+    const filteredPalettes = disabledPalettes.filter(palette => !palettes.includes(palette))
+    setDisabledPalettes(filteredPalettes.length ? filteredPalettes : [])
+
+  }
+  return {
+    availablePalettes,
+    onPaletteClick,
+    disablePalettes,
+    enablePalettes
+  }
+}
+
+
 
 export const useColorPickerLogic = () => {
   const [paletteColors, setPaletteColors] = useStickyState(initColors, "manualColors")
@@ -29,17 +71,14 @@ export const useColorPickerLogic = () => {
   const [isColorChanging, setIsColorChanging] = useState(false)
   const [selectedColor, setSelectedColor] = useState<MatchedColor>(initMatchedColor)
   const [showPalettesModal, setShowPalettesModal] = useState(false)
-  const [availablePalettes, setAvailablePalettes] = useStickyState<string[]>(
-    initAvailablePalettes,
-    "availablePalettes",
-    palettes => {
-      const filteredPalettes = palettes.filter(palette => initAvailablePalettes.includes(palette))
-      const hasBrokenPaletteNames = palettes.length >= 0 && filteredPalettes.length === 0
-      return hasBrokenPaletteNames ? ["Classic"] : filteredPalettes
-    }
-  )
   const { hookState, colors: importedColors, paletteImported } = useContext(UrlPaletteContext)
   const { screen, setScreen } = useContext(CurrentScreenContext)
+  const {
+    enablePalettes,
+    disablePalettes,
+    availablePalettes,
+    onPaletteClick
+  } = useAvailablePalettes()
 
   useEffect(() => {
     if (hookState === UrlColorsState.LOADED && screen !== Screen.SCHEME_IMPORT) {
@@ -102,29 +141,12 @@ export const useColorPickerLogic = () => {
     }
   }
 
-  const onPaletteClick = (paletteName: string) => {
-    const isExists = availablePalettes.indexOf(paletteName) !== -1
-    if (isExists) {
-      if (availablePalettes.length === 1) {
-        setAvailablePalettes(["Classic"])
-        return
-      }
-      setAvailablePalettes(availablePalettes.filter((el: string) => el !== paletteName))
-    } else {
-      setAvailablePalettes([...availablePalettes, paletteName])
-    }
-  }
 
   const onOverrideColor = () => {
     onColorChange(Color(selectedColor.color))
   }
 
-  const clearAvailablePalettes = (palettes: string[]) => {
-    const filteredPalettes = availablePalettes.filter(palette => !palettes.includes(palette))
-    setAvailablePalettes(filteredPalettes.length ? filteredPalettes : ["Classic"])
-  };
 
-  const showAllAvailablePalettes = (palettes: string[]) => setAvailablePalettes(uniq([...availablePalettes, ...palettes]))
 
   const onScreenshotImport = (colors: string[]) => {
     setPaletteColors([
@@ -139,8 +161,8 @@ export const useColorPickerLogic = () => {
     showPalettesModal,
     setShowPalettesModal,
     onPaletteClick,
-    clearAvailablePalettes,
-    showAllAvailablePalettes,
+    enablePalettes,
+    disablePalettes,
 
     onScreenshotImport,
 

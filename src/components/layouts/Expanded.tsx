@@ -19,8 +19,8 @@ export const Expanded = () => {
     showPalettesModal,
     setShowPalettesModal,
     onPaletteClick,
-    clearAvailablePalettes,
-    showAllAvailablePalettes,
+    disablePalettes,
+    enablePalettes,
 
     onScreenshotImport,
 
@@ -49,8 +49,8 @@ export const Expanded = () => {
           availablePalettes={availablePalettes}
           show={showPalettesModal}
           onPaletteClick={onPaletteClick}
-          onDisableAll={clearAvailablePalettes}
-          onEnableAll={showAllAvailablePalettes}
+          onDisableAll={disablePalettes}
+          onEnableAll={enablePalettes}
           onExit={() => setShowPalettesModal(false)}
         />
         : null
