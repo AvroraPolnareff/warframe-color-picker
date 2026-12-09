@@ -31,6 +31,9 @@ export const Languages = () => {
       <ListCheckbox onClick={() => setLanguage(Language.CHINESE)} enabled={language === Language.CHINESE}>
         中文(简体)
       </ListCheckbox>
+      <ListCheckbox onClick={() => setLanguage(Language.UKRAINIAN)} enabled={language === Language.UKRAINIAN}>
+        Українська
+      </ListCheckbox>
       <BottomBlock>
         <DescriptionBlock>
           <Divider/>

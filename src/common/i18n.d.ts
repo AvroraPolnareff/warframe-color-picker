@@ -9,5 +9,6 @@ declare module 'react-i18next' {
     en: typeof en
     ru: typeof ru
     zh_CN: typeof zh_CN
+    uk_UA: typeof uk_UA
   }
 }

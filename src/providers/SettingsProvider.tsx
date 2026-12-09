@@ -12,6 +12,7 @@ export enum Language {
   ENGLISH = "en",
   RUSSIAN = "ru",
   CHINESE = "zh_CN",
+  UKRAINIAN = "uk_UA",
 }
 
 export type ThemeVariants = "night" | "day"
